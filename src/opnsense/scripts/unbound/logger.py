@@ -65,6 +65,9 @@ class DNSReader:
         socket.setdefaulttimeout(timeout)
         try:
             host = socket.gethostbyaddr(ip)[0]
+        except InterruptedError:
+            # raised by our signal handler, don't ignore a request to stop
+            raise
         except Exception:
             host = None
         socket.setdefaulttimeout(old)
